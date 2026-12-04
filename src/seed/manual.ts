@@ -65,7 +65,7 @@ const sections = [
   // 0 — Introduction
   `<h3 id="intro">Introduction</h3>
   <div class="mb-4"> 
-    <p><strong>MX GRID</strong> helps you turn ideas into tracks fast. Build drum patterns, trigger loops, and arrange complete songs in one workflow. Use it as a standalone app on Windows/macOS or load it as a VST3/AU plugin in your DAW.</p>
+    <p><strong>MX GRID</strong> helps you turn ideas into tracks fast. Build drum patterns, trigger loops, and arrange complete songs in one workflow. Use it as a standalone app on Windows/macOS or load it as a VST3/AU/AAX plugin in your DAW.</p>
     <p>Start by dropping audio files or MIDI drum files onto the grid. MX GRID detects clip type and key metadata automatically, so you can focus on writing music instead of setup.</p>
     <p><strong>New to MX GRID?</strong> Watch the full <a href="https://www.youtube.com/playlist?list=PLIjkMp6XqJSs" target="_blank" rel="noopener">video course on YouTube</a> \u2014 quick, step-by-step guides to help you master every tool and section.</p>
   </div>

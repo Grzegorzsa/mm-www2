@@ -124,7 +124,7 @@
 
     {
       "id": "6a54bcd9d6561d2c1c922a66",
-      "feature": "DAW Plugin",
+      "feature": "VST3/AU/AAX Plugin",
       "essentials": "false",
       "loops": "true",
       "beats": "true",
