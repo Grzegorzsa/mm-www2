@@ -19,14 +19,13 @@ import config from '@payload-config'
 import { juceErrorXml } from '@/lib/juceRSA'
 import {
   getUserInstallations,
+  getMaxInstallations,
   getUserByInstallationToken,
   createAndSendNewInstallation,
   updateAndSendExistingInstallation,
   type AuthUser,
 } from '@/lib/installationsHelper'
 import { installationLimiter, getClientIp } from '@/lib/rateLimiter'
-
-const MAX_INSTALLATIONS = parseInt(process.env.MAX_INSTALLATIONS || '2', 10)
 
 function xmlResponse(xml: string, status = 200) {
   return new Response(xml, {
@@ -148,21 +147,7 @@ export async function POST(req: NextRequest) {
   const userInstallations = await getUserInstallations(payload, user.email, product!)
   // console.log('User installations:', userInstallations)
 
-  // 3a. No existing installations → create new
-  if (userInstallations.length === 0) {
-    const cert = await createAndSendNewInstallation(
-      payload,
-      user,
-      mach!,
-      product!,
-      ver,
-      os ?? '',
-      compName ?? '',
-    )
-    return xmlResponse(cert)
-  }
-
-  // 3b. Current machine already registered → revalidate
+  // 3a. Current machine already registered → revalidate
   const currentInstallation = userInstallations.find(
     (i) => (i as { machineId?: string }).machineId === mach,
   )
@@ -179,7 +164,7 @@ export async function POST(req: NextRequest) {
     return xmlResponse(cert)
   }
 
-  // 3c. Machine ID changed (prevMach matches an existing installation) → auto-update
+  // 3b. Machine ID changed (prevMach matches an existing installation) → auto-update
   const prevInstallation = userInstallations.find(
     (i) => (i as { machineId?: string }).machineId === prevMach,
   )
@@ -196,12 +181,13 @@ export async function POST(req: NextRequest) {
     return xmlResponse(cert)
   }
 
-  // 4. Max installations reached
-  if (userInstallations.length >= MAX_INSTALLATIONS) {
+  // 3c. Enforce the limit before creating a new installation.
+  const maxInstallations = await getMaxInstallations(payload, user.id, product!, ver)
+  if (maxInstallations !== null && userInstallations.length >= maxInstallations) {
     return errorResponse('Maximum number of active installation reached.')
   }
 
-  // 5. Create new installation
+  // 4. Create new installation
   const cert = await createAndSendNewInstallation(
     payload,
     user,

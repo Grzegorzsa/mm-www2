@@ -82,6 +82,28 @@ async function getUserProductLicenses(
 }
 
 /**
+ * Get the highest installation limit among valid licenses for a user + product + version.
+ */
+async function getMaxInstallations(
+  payload: Payload,
+  userId: number,
+  productUid: string,
+  ver: number,
+): Promise<number | null> {
+  const licenses = await getUserProductLicenses(payload, userId, productUid, ver)
+  if (licenses.length === 0) return null
+
+  return Math.max(
+    ...licenses.map((license) => {
+      const maxInstallations = license.maxInstallations
+      return typeof maxInstallations === 'number' && Number.isFinite(maxInstallations)
+        ? maxInstallations
+        : 2
+    }),
+  )
+}
+
+/**
  * Merge multiple licenses into a single ProductLicenseInfo.
  * Extensions are merged: the longest validity wins per extension uid.
  */
@@ -401,6 +423,7 @@ async function updateAndSendExistingInstallation(
 export {
   getPayloadInstance,
   getUserProductLicenses,
+  getMaxInstallations,
   getProductLicenseInfo,
   getUserInstallations,
   getInstallationsByUserId,
