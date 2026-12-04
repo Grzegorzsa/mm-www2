@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
 import fallbackContent from '@/seed/downloads.json'
-import { Download } from 'lucide-react'
+import { Download, Info } from 'lucide-react'
 import { getSessionUser } from '@/lib/session'
 
 type DownloadFile = {
@@ -37,6 +38,9 @@ export default async function DownloadsPage() {
     ? downloadsData.downloads
     : fallbackContent.downloads
 
+  const hasRestrictedDownloads = downloads.some((group) =>
+    group.files.some((file) => file.loggedUser),
+  )
   const visibleDownloads = downloads
     .map((group) => ({
       ...group,
@@ -50,6 +54,23 @@ export default async function DownloadsPage() {
         <h1 className="text-3xl font-bold tracking-widest mb-6">Downloads</h1>
 
         <p className="mb-6 text-gray-600">{introText}</p>
+
+        {!isLoggedIn && hasRestrictedDownloads && (
+          <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <Info size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
+            <p>
+              Some downloads are available to registered users only.{' '}
+              <Link href="/sign-in" className="font-semibold underline hover:text-black">
+                Sign in
+              </Link>{' '}
+              or{' '}
+              <Link href="/sign-up" className="font-semibold underline hover:text-black">
+                register
+              </Link>{' '}
+              to access them.
+            </p>
+          </div>
+        )}
 
         <div className="space-y-6">
           {visibleDownloads.map((group, groupIndex) => (
