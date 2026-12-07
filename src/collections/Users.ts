@@ -60,22 +60,14 @@ export const Users: CollectionConfig = {
     ],
     afterChange: [
       async ({ doc, previousDoc, req, operation }) => {
-        // 1. Sprawdzamy, czy żądanie nie pochodzi z webhooka zakupowego
         const isPurchaseProcess = req.context?.preventWelcomeLicenses === true
 
-        // 2. Jeśli to zakup, nie generujemy darmowych licencji (proces zakupowy wygeneruje płatną)
         if (isPurchaseProcess) {
           return doc
         }
 
-        // 3. Logika dla zwykłej rejestracji (Darmowy wariant Elements)
-        // Ponieważ teraz rejestracja od razu może ustawiać _verified lub dziać się przy create:
         if (doc._verified && (!previousDoc?._verified || operation === 'create')) {
-          try {
-            await createWelcomeLicenses(req.payload, { id: doc.id, email: doc.email })
-          } catch (err) {
-            console.error('Failed to create welcome licenses:', err)
-          }
+          await createWelcomeLicenses(req.payload, { id: doc.id, email: doc.email }, req)
         }
         return doc
       },

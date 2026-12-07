@@ -3,7 +3,7 @@
  *
  * Handles welcome license creation and sending the welcome email on email verification.
  */
-import type { Payload } from 'payload'
+import type { Payload, PayloadRequest } from 'payload'
 
 type PurchaseWelcomeEmailArgs = {
   email: string
@@ -61,13 +61,18 @@ async function getUserLicenses(payload: Payload, userId: number) {
  * Reads the WelcomeLicense collection for templates, creates License records,
  * then reads the RegisterWelcomeEmail global for the email template.
  */
-async function createWelcomeLicenses(payload: Payload, user: { id: number; email: string }) {
+async function createWelcomeLicenses(
+  payload: Payload,
+  user: { id: number; email: string },
+  req?: PayloadRequest,
+) {
   // 1. Fetch welcome license templates
   const { docs: welcomeLicenses } = await payload.find({
     collection: 'welcome-licenses',
     depth: 2,
     limit: 999,
     overrideAccess: true,
+    req,
   })
 
   if (welcomeLicenses.length === 0) return
@@ -100,26 +105,28 @@ async function createWelcomeLicenses(payload: Payload, user: { id: number; email
         productVariants: variantIds,
       },
       overrideAccess: true,
+      req,
     })
   }
 
   // 3. Send welcome email
-  try {
-    const welcomeEmail = await payload.findGlobal({
-      slug: 'register-welcome-email',
-      overrideAccess: true,
-    })
+  const welcomeEmail = await payload.findGlobal({
+    slug: 'register-welcome-email',
+    overrideAccess: true,
+    req,
+  })
 
-    if (welcomeEmail) {
+  if (welcomeEmail) {
+    try {
       await payload.sendEmail({
         to: user.email,
         subject: welcomeEmail.subject,
         text: welcomeEmail.text,
         html: welcomeEmail.html,
       })
+    } catch (err) {
+      console.error('Failed to send welcome email:', err)
     }
-  } catch (err) {
-    console.error('Failed to send welcome email:', err)
   }
 }
 
