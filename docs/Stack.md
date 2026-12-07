@@ -5,7 +5,6 @@ Do weryfikacji API
 
 - Niedostępny lub wolny SMTP — przy weryfikacji, rejestracji, zakupie i aktywacji. Wysyłka jest oczekiwana przed odpowiedzią, a przy ręcznej weryfikacji także przed zakończeniem transakcji (licenseHelper.ts). Może to dać kolejne 504. Domyślny timeout połączenia Nodemailera to 2 minuty.
 - Weryfikacja linkiem — sprawdź, czy powstaje licencja. Jeśli jej utworzenie zawiedzie, strona może nadal pokazać sukces (page.tsx).
-- Odznaczenie i ponowne zaznaczenie Verified — obecny hook może ponownie utworzyć licencje powitalne (Users.ts).
 - Masowy import Banned Emails i Banned Domains — przetestuj nowe wpisy, istniejące duplikaty oraz jednoczesny import tych samych wartości. Operacje używają wspólnej transakcji, ale obsługa konfliktów wymaga praktycznej weryfikacji (BannedEmails.ts, BannedDomains.ts).
   \===========================================================================================
 

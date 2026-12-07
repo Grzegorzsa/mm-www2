@@ -58,8 +58,8 @@ async function getUserLicenses(payload: Payload, userId: number) {
 /**
  * Create welcome licenses for a newly verified user and send the welcome email.
  *
- * Reads the WelcomeLicense collection for templates, creates License records,
- * then reads the RegisterWelcomeEmail global for the email template.
+ * Creates licenses only when no match exists for the product and exact set of
+ * variants. Inactive and expired matches also prevent creation.
  */
 async function createWelcomeLicenses(
   payload: Payload,
@@ -69,7 +69,7 @@ async function createWelcomeLicenses(
   // 1. Fetch welcome license templates
   const { docs: welcomeLicenses } = await payload.find({
     collection: 'welcome-licenses',
-    depth: 2,
+    depth: 0,
     limit: 999,
     overrideAccess: true,
     req,
@@ -79,8 +79,36 @@ async function createWelcomeLicenses(
 
   // 2. Create a license for each template
   for (const wl of welcomeLicenses) {
-    const product = wl.product as { id: number } | undefined
-    if (!product) continue
+    const productId = typeof wl.product === 'number' ? wl.product : wl.product.id
+    const variantIds = (wl.productVariants ?? []).map((variant) =>
+      typeof variant === 'number' ? variant : variant.id,
+    )
+    const templateVariants = new Set(variantIds)
+
+    const { docs: existingLicenses } = await payload.find({
+      collection: 'licenses',
+      where: {
+        and: [{ user: { equals: user.id } }, { product: { equals: productId } }],
+      },
+      depth: 0,
+      pagination: false,
+      overrideAccess: true,
+      select: { productVariants: true },
+      req,
+    })
+
+    const alreadyExists = existingLicenses.some((license) => {
+      const existingVariants = new Set(
+        (license.productVariants ?? []).map((variant) =>
+          typeof variant === 'number' ? variant : variant.id,
+        ),
+      )
+      return (
+        existingVariants.size === templateVariants.size &&
+        [...existingVariants].every((id) => templateVariants.has(id))
+      )
+    })
+    if (alreadyExists) continue
 
     let validTill: string | undefined
     if (wl.daysValid && wl.daysValid > 0) {
@@ -89,13 +117,11 @@ async function createWelcomeLicenses(
       validTill = date.toISOString()
     }
 
-    const variantIds = ((wl.productVariants ?? []) as Array<{ id: number }>).map((e) => e.id)
-
     await payload.create({
       collection: 'licenses',
       data: {
         user: user.id,
-        product: product.id,
+        product: productId,
         info: wl.info ?? undefined,
         validTill: validTill ?? null,
         maxInstallations: wl.maxInstallations,
