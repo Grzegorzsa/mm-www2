@@ -14,10 +14,10 @@
         {
           "id": "6a5a266088da6784443e307d",
           "description": "64-bit desktop application, VST3, and AAX plugins",
-          "version": "1.2.11",
-          "fileName": "mxsetup_1.2.11.exe",
-          "size": "25.72 MB",
-          "url": "https://static.mxbeats.com/downloads/software/mxgrid/1.2.11/Windows_x64/mxsetup_1.2.11.exe",
+          "version": "1.2.12",
+          "fileName": "mxsetup_1.2.12.exe",
+          "size": "26.22 MB",
+          "url": "https://static.mxbeats.com/downloads/software/mxgrid/1.2.12/Windows_x64/mxsetup_v1.2.12.exe",
           "loggedUser": false
         }
       ]
@@ -31,20 +31,20 @@
         {
           "id": "6a5a266088da6784443e307f",
           "description": "Desktop application",
-          "version": "1.2.11",
-          "fileName": "MX GRID_1.2.11.exe",
-          "size": "28.72 MB",
-          "url": "https://static.mxbeats.com/downloads/software/mxgrid/1.2.11/Win_ARM64/MX%20GRID.exe",
+          "version": "1.2.12",
+          "fileName": "MX GRID_1.2.12.exe",
+          "size": "29.27 MB",
+          "url": "https://static.mxbeats.com/downloads/software/mxgrid/1.2.12/Win_ARM64/MX%20GRID.exe",
           "loggedUser": false
         },
 
         {
           "id": "6a5a266088da6784443e3080",
           "description": "VST3 plugin",
-          "version": "1.2.11",
-          "fileName": "MX GRID_1.2.11.vst3",
+          "version": "1.2.12",
+          "fileName": "MX GRID_1.2.12.vst3",
           "size": "28.98 MB",
-          "url": "https://static.mxbeats.com/downloads/software/mxgrid/1.2.11/Win_ARM64/MX%20GRID.vst3",
+          "url": "https://static.mxbeats.com/downloads/software/mxgrid/1.2.12/Win_ARM64/MX%20GRID.vst3",
           "loggedUser": false
         }
       ]
