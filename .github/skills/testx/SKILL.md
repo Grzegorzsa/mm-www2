@@ -1,8 +1,8 @@
 ---
+name: testx
 description: Prosty testowy prompt diagnostyczny.
-model: GPT-4.1 (copilot)
+disable-model-invocation: true
 ---
-
 Zignoruj kontekst projektu. To jest test połączenia z plikiem .prompt.md.
 
 ### Zadanie:

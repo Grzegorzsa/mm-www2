@@ -1,8 +1,8 @@
 ---
-description: Aktualizuje skrypt seedujący na podstawie danych z API Payload (Globals vs Collections)
-model: Claude Sonnet 4.6 (copilot)
+name: seed-from-api
+description: "Aktualizuje skrypt seedujący na podstawie danych z API Payload (Globals vs Collections)"
+disable-model-invocation: true
 ---
-
 Jesteś ekspertem od struktury danych Payload CMS. Musisz zaktualizować istniejący plik seeda, używając surowych danych JSON pobranych z zakładki API.
 
 ### Kontekst i Mapowanie Plików:

@@ -1,7 +1,8 @@
 ---
-description: Opisuje proces sprzedaży, licencjonowania oraz hybrydowe strategie afiliacyjne w projekcie MXGRID
+name: sales
+description: "Opisuje proces sprzedaży, licencjonowania oraz hybrydowe strategie afiliacyjne w projekcie MXGRID"
+disable-model-invocation: true
 ---
-
 ## Files
 
 - `src\collections\Licenses.ts` - Definicja kolekcji Licenses w Payload CMS (klucze aktywacyjne, powiązane z wariantami, zamówieniami i pre-afiliacją)
