@@ -116,7 +116,7 @@ const sections = [
   <li><strong>Open Project</strong> \u2014 load a project file.</li>
   <li><strong>Save / Save As</strong> \u2014 save the current project.</li>
   <li><strong>Render Audio</strong> \u2014 generate a stereo audio file from the Timeline arrangement. <strong>(Pro)</strong></li>
-  <li><strong>Export Project</strong> \u2014 package the project for archiving or distribution. MX GRID copies every media file used by the project into one folder, neatly organized into subfolders by media type. In the export dialog you can choose <strong>Apply DSP</strong> (bake in DSP effects such as tempo changes), <strong>Apply Master Volume</strong> (adjust sample levels using the project\u2019s Master Volume), and <strong>Keep original filenames</strong> (skip automatic renaming to box names).</li>
+  <li><strong>Export Project</strong> \u2014 package the project for archiving or distribution. MX GRID copies every media file used by the project into one folder, neatly organized into subfolders by media type. The export applies DSP processing and keeps the exported files organized by media type.</li>
   <li><strong>Exit</strong> \u2014 close the application.</li>
 </ul>
 
@@ -135,16 +135,18 @@ const sections = [
   <li><strong>Page Editor</strong> \u2014 <a href="#edit-page">rearrange boxes and batch operations</a>.</li>
   <li><strong>Arranger</strong> \u2014 <a href="#edit-timeline">open the Arranger to compose songs</a>.</li>
   <li><strong>Zoom In / Zoom Out / Zoom 100%</strong> \u2014 scale the interface up or down, or instantly return to default zoom.</li>
-  <li><strong>Light Mode / Dark Mode</strong> \u2014 switch the color theme.</li>
+  <li><strong>Light Theme / Dark Theme</strong> \u2014 switch the color theme.</li>
 </ul>
 
 <h4>Help</h4>
 <ul>
   <li><strong>Project Notes</strong> \u2014 add and edit comments for the current project.</li>
+  <li><strong>Video Tutorials</strong> \u2014 open the full MX GRID tutorial playlist on YouTube.</li>
   <li><strong>Online Help</strong> \u2014 open the online manual on the product website.</li>
-  <li><strong>User Panel</strong> \u2014 open the user panel on the website.</li>
+  <li><strong>Check for Updates</strong> \u2014 check whether a newer product update is available.</li>
   <li><strong>Report a Bug</strong> \u2014 open the bug reporting form in the user panel.</li>
   <li><strong>Register Product</strong> \u2014 <a href="#product-registration">registration and license management</a>.</li>
+  <li><strong>User Panel</strong> \u2014 open the user panel on the website.</li>
   <li><strong>About</strong> \u2014 display the installed version and current license information.</li>
 </ul>`,
 
@@ -152,14 +154,14 @@ const sections = [
   `<h3 id="toolbar">Toolbar</h3>
 <p><img src="/images/manual/open-project-icon.png" alt="open project" class="ico" /> <strong>Open Project</strong> \u2014 Open a project file</p>
 <p><img src="/images/manual/save-project-icon.png" alt="save project" class="ico" /> <strong>Save Project</strong> \u2014 Save the current project file</p>
+<p><img src="/images/manual/media-explorer-icon.png" alt="media explorer" class="ico" /> <strong>Media Explorer</strong> \u2014 Browse and import audio and MIDI drum files from your file system</p>
 <p><a href="#edit-box"><img src="/images/manual/edit-box-icon.png" alt="edit box" class="ico" /></a> <strong>Box Editor</strong> \u2014 Edit individual clip parameters</p>
 <p><a href="#edit-page"><img src="/images/manual/edit-page-icon.png" alt="edit page" class="ico" /></a> <strong>Page Editor</strong> \u2014 Rearrange clips and batch operations</p>
-<p><a href="#edit-timeline"><img src="/images/manual/edit-timeline-icon.png" alt="show arranger" class="ico" /></a> <strong>Show Arranger</strong> \u2014 Switch to arrangement mode</p>
-<p><img src="/images/manual/media-explorer-icon.png" alt="media explorer" class="ico" /> <strong>Media Explorer</strong> \u2014 Browse and import audio and MIDI drum files from your file system</p>
+<p><a href="#edit-timeline"><img src="/images/manual/edit-timeline-icon.png" alt="show or hide arranger" class="ico" /></a> <strong>Show/Hide Arranger</strong> \u2014 Switch to or leave Arranger Mode</p>
 
 <h4>Transport Control</h4>
 <img src="/images/manual/transport-control-main.png" alt="transport control" class="toolbar-widget" />
-<p>Starts or stops playback in Session or Arranger mode. During playback, an arc-shaped progress bar around the Stop button shows the current position within the bar. A label next to the button displays the current mode: <strong>\u201CSession\u201D</strong> or <strong>\u201CArrangement\u201D</strong>.</p>
+<p>Starts or stops playback in Session or Arranger mode. During playback, an arc-shaped progress bar around the Stop button shows the current position within the bar. A label next to the button displays the current mode: <strong>\u201CSession\u201D</strong> or <strong>\u201CArranger\u201D</strong>.</p>
 
 <h4>Tempo Widget</h4>
 <img src="/images/manual/tempo-widget.png" alt="tempo widget" class="toolbar-widget" />
@@ -168,7 +170,7 @@ const sections = [
 
 <h4>Master Volume Widget</h4>
 <img src="/images/manual/master-volume-widget.png" alt="master volume widget" class="toolbar-widget" />
-<p>Controls the overall playback volume of the project. Per-channel level meters and clipping indicators are shown to the right of the knob. Clipping indicators light up red if the audio clips at any point; click them to reset.</p>`,
+<p>Controls the overall playback volume of the project. Per-channel level meters and clipping indicators are shown to the right of the knob. Clipping indicators light up red if the audio clips at any point; click them to reset. The <strong>Soft Clipper</strong> button smoothly rounds off volume peaks, preventing harsh digital clipping while adding subtle warmth and saturation.</p>`,
 
   // 4 — Media Grid
   `<h3 id="media-grid">Media Grid</h3>
@@ -278,15 +280,31 @@ const sections = [
 </div>
 
 <h4 id="dsp-effects">DSP Effects <span>(Pro)</span></h4>
-<p>Both sample and loop editors include a <strong>DSP Effects</strong> section at the bottom with five knobs:</p>
-<ol>
+<p>Both sample and loop editors include a <strong>DSP Effects</strong> section at the bottom, organized into three groups:</p>
+<h5>Filters</h5>
+<ul>
   <li><strong>Lo Pass</strong> \u2014 low-pass filter</li>
   <li><strong>Hi Pass</strong> \u2014 high-pass filter</li>
+  <li><strong>Resonance</strong> \u2014 boosts frequencies around the filter cutoff point to emphasize the transition or add character</li>
+  <li><strong>Gain</strong> \u2014 adjusts the sample output level to compensate for volume changes after filtering</li>
+  <li><strong>Peak</strong> \u2014 displays the sample peak level in dBFS</li>
+  <li><strong>Normalize</strong> \u2014 automatically sets Gain to prevent clipping or maximize headroom</li>
+</ul>
+<h5>Stretch / Pitch</h5>
+<ul>
   <li><strong>Tempo</strong> \u2014 playback speed (50%\u2013200%), without changing pitch</li>
   <li><strong>Pitch</strong> \u2014 pitch shift (\u221212 to +12 semitones), without changing tempo</li>
   <li><strong>Fine Tune</strong> \u2014 fine pitch adjustment (works with the Pitch knob)</li>
-</ol>
-<p>Each of the first four knobs has an enable/disable toggle. Fine Tune activates automatically with Pitch. A small frequency spectrum display shows the filtered result. Combining Lo Pass and Hi Pass creates band-pass or band-reject filtering.</p>
+</ul>
+<h5>Side-Chain</h5>
+<ul>
+  <li><strong>Threshold</strong> \u2014 sets the level at which the side-chain signal begins triggering gain reduction</li>
+  <li><strong>Ratio</strong> \u2014 controls how strongly the signal is attenuated once it crosses the threshold</li>
+  <li><strong>Attack</strong> \u2014 sets how quickly gain reduction engages after the signal exceeds the threshold</li>
+  <li><strong>Release</strong> \u2014 sets how quickly the level recovers after the signal drops below the threshold</li>
+  <li><strong>Max Red.</strong> \u2014 caps the maximum gain adjustment from -18 dB to +18 dB</li>
+</ul>
+<p>Most DSP controls have individual enable/disable toggles. Fine Tune activates automatically with Pitch. A small frequency spectrum display shows the filtered result. Combining Lo Pass and Hi Pass creates band-pass or band-reject filtering.</p>
 <p>Click <strong>Apply</strong> to cache the processed audio for better performance, or <strong>Cancel</strong> to discard changes.</p>
 
 <h4 id="edit-note">Edit Notes</h4>
@@ -419,7 +437,8 @@ const sections = [
     <ul>
       <li><strong>Trigger Box IDs</strong> \u2014 the IDs of the boxes to start, separated by commas.</li>
       <li><strong>Stop Groups</strong> \u2014 the group numbers to stop, or <strong>all</strong> to stop every group.</li>
-      <li><strong>Row</strong> \u2014 fills in both fields automatically so the Program box launches every box in a chosen row.</li>
+      <li><strong>1 row</strong> \u2014 fills in both fields automatically so the Program box launches every box in the selected row.</li>
+      <li><strong>2 rows</strong> \u2014 fills in both fields automatically so the Program box launches every box in the selected two-row block.</li>
       <li><strong>Delayed Action</strong> \u2014 enable to schedule a follow-up: set <strong>After Bars</strong> (how many bars to wait) and <strong>Box ID</strong> (which box to trigger next). Point it at another Program box to chain whole sequences of events.</li>
     </ul>
   </div>
@@ -587,7 +606,7 @@ const sections = [
       <li><strong>Clear Temp Data</strong> \u2014 clears all temporary data created by the application, including DSP cache files, Media Explorer database entries, and other generated temporary files.</li>
     </ul>
     <p><strong>Sync tip:</strong> If possible, use low-latency audio drivers (for example ASIO). When that is not possible, use Sample Latency and MIDI Latency to keep playback in time.</p>
-    <p><strong>Note:</strong> Theme selection is now in the <strong>View</strong> menu (Light Mode / Dark Mode).</p>
+    <p><strong>Note:</strong> Theme selection is in the <strong>View</strong> menu (Light Theme / Dark Theme).</p>
   </div>
 </div>`,
 

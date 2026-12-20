@@ -1,6 +1,10 @@
 # Todo
 
 ===========================================================================================
+Sprawdzić czy jest otwarty ruch po IP: https://57.129.71.24/send_mail.php z pominięciem
+Cloudflare
+-------------------------------------------------------------------------------------------
+
 Do weryfikacji API
 
 - Niedostępny lub wolny SMTP — przy weryfikacji, rejestracji, zakupie i aktywacji. Wysyłka jest oczekiwana przed odpowiedzią, a przy ręcznej weryfikacji także przed zakończeniem transakcji (licenseHelper.ts). Może to dać kolejne 504. Domyślny timeout połączenia Nodemailera to 2 minuty.

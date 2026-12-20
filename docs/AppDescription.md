@@ -107,10 +107,12 @@ File
 ├── New Project
 ├── Reload Project
 ├── Open Project
+├── Open Recent
 ├── Save
 ├── Save As
 ├── ─────────────
 ├── Render Audio
+├── Export Project
 ├── ─────────────
 └── Exit
 
@@ -132,14 +134,20 @@ View
 ├── Zoom Out
 ├── Zoom 100%
 ├── ─────────────
-├── Light Mode
-└── Dark Mode
+├── Light Theme
+└── Dark Theme
 
 Help
 ├── Project Notes
+├── ─────────────
+├── Video Tutorials
 ├── Online Help
-├── User Panel
+├── Check for Updates
+├── Report a Bug
+├── ─────────────
 ├── Register Product
+├── User Panel
+├── ─────────────
 └── About
 ```
 
@@ -151,7 +159,7 @@ Help
 - **Save** — saves the project under its current name.
 - **Save As** — saves the project under a new name.
 - **Render Audio** — generates a stereo audio file from the arrangement created in the Timeline. **(Pro)**
-- **Export Project** — located below Render Audio. Prepares the project for archiving or distribution by copying all media files used by the project into a single selected folder, organized into subfolders by media type. By default, exported files are renamed using the names assigned to their boxes. Export options: **Apply DSP** (bakes DSP effects, e.g., tempo change, into the exported samples), **Apply Master Volume** (adjusts individual sample levels taking the project's global Master Volume into account), **Keep original filenames** (disables automatic renaming to box names).
+- **Export Project** — located below Render Audio. Prepares the project for archiving or distribution by copying all media files used by the project into a single selected folder, organized into subfolders by media type. The export applies DSP processing and keeps the exported files organized by media type.
 - **Exit** — closes the application.
 
 ### 5.2 Edit
@@ -180,14 +188,17 @@ Help
 - **Page Editor** — enables rearranging boxes and performing batch modifications (tempo, color, volume, icon, etc.).
 - **Arranger** — opens the Arranger for composing songs from available clips.
 - **Zoom In / Zoom Out / Zoom 100%** — adjusts the application size to accommodate different screen resolutions and user preferences, or quickly resets zoom to default.
-- **Light Mode / Dark Mode** — switches the application color theme.
+- **Light Theme / Dark Theme** — switches the application color theme.
 
 ### 5.4 Help
 
 - **Project Notes** — opens a dialog to add and edit text comments for the current project.
+- **Video Tutorials** — opens the full MX GRID tutorial playlist on YouTube.
 - **Online Help** — opens the online manual on the product website.
-- **User Panel** — opens the user panel on the website.
+- **Check for Updates** — checks whether a newer product update is available.
+- **Report a Bug** — opens the bug reporting form in the user panel.
 - **Register Product** — opens the registration/deactivation/license renewal dialog.
+- **User Panel** — opens the user panel on the website.
 - **About** — displays the installed application version and current license information.
 
 ---
@@ -199,15 +210,15 @@ The toolbar is located below the main menu and is always visible, regardless of 
 Buttons (left to right):
 
 - **Open Project** — opens a `.mxg` project file. Icon: folder.
-- **Save** — saves the current project. Icon: floppy disk.
+- **Save Project** — saves the current project. Icon: floppy disk.
+- **Media Explorer** — opens the Media Explorer panel for browsing and importing audio and MIDI drum files. Icon: computer monitor with a magnifying glass.
 - **Edit Box** — opens the Box Editor for the selected slot. Icon: square with a pencil in the bottom-right corner.
 - **Edit Page** — opens the Page Editor. Icon: four squares with a pencil in the bottom-right corner.
-- **Show Arranger** — toggles the Arranger panel visibility. The tooltip reads "Switch to arrangement mode". Icon: vertical bars with a pencil in the bottom-right corner. Disabled during playback.
-- **Media Explorer** — opens the Media Explorer panel for browsing and importing audio and MIDI drum files. Icon: computer monitor with a magnifying glass (third icon from the left).
+- **Show/Hide Arranger** — toggles the Arranger panel visibility. The tooltip reads "Switch to arrangement mode". Icon: vertical bars with a pencil in the bottom-right corner. Disabled during playback.
 - **Transport Control** — starts or stops playback in Session or Arranger mode.
   - The left side has a Play/Stop button: Play is shown when stopped; Stop (highlighted in blue) is shown during playback.
   - During playback, an arc-shaped progress bar is drawn around the Stop button, indicating the current position within the bar. Loop switching occurs at the end of each bar.
-  - Next to the button, a label displays the current mode: "Session" or "Arrangement".
+  - Next to the button, a label displays the current mode: "Session" or "Arranger".
 - **Tempo Widget** — sets the current project tempo (BPM). Components:
   - **Tap Tempo button** (metronome icon) — tap repeatedly to set tempo.
   - **Tempo display** — shows the current BPM; can be clicked to type a value manually.
@@ -216,7 +227,7 @@ Buttons (left to right):
   - **Status messages:**
     - _"Tempo Change"_ — displayed when the project tempo changes during playback (e.g., triggering a loop with a different tempo).
     - _"Tempo Mismatch"_ — displayed when the application runs as a DAW plugin and the host's tempo differs from the clips' tempo.
-- **Master Volume Widget** — Controls the overall playback volume of the project. To the right of the volume knob are per-channel level meters and clipping indicators. If the audio clips at any point, the indicators light up red; clicking them resets them.
+- **Master Volume Widget** — Controls the overall playback volume of the project. To the right of the volume knob are per-channel level meters and clipping indicators. If the audio clips at any point, the indicators light up red; clicking them resets them. The **Soft Clipper** button smoothly rounds off volume peaks, preventing harsh digital clipping while adding subtle warmth and saturation.
 
 ---
 
@@ -316,15 +327,29 @@ Located to the right of the Name and Icon fields:
 
 Located at the bottom of the editor. Provides essential built-in effects. For additional processing, use the Outputs routing and apply effects via DAW plugins.
 
-Five knobs:
+The controls are grouped into three sections:
 
-1. **Lo Pass** — low-pass filter.
-2. **Hi Pass** — high-pass filter.
-3. **Tempo** — playback speed adjustment (50%–200%), without changing pitch.
-4. **Pitch** — pitch shift (−12 to +12 semitones), without changing tempo.
-5. **Fine Tune** — fine pitch adjustment, works in conjunction with the Pitch knob.
+**Filters**
+- **Lo Pass** — low-pass filter.
+- **Hi Pass** — high-pass filter.
+- **Resonance** — boosts frequencies around the filter cutoff point to emphasize the transition or add character.
+- **Gain** — adjusts the sample output level, typically to compensate for volume changes after filtering.
+- **Peak** — displays the sample peak level in dBFS.
+- **Normalize** — automatically sets Gain to a target level to prevent clipping or maximize headroom.
 
-The first four knobs each have an individual enable/disable toggle button. Fine Tune is automatically enabled when Pitch is activated.
+**Stretch / Pitch**
+- **Tempo** — playback speed adjustment (50%–200%), without changing pitch.
+- **Pitch** — pitch shift (−12 to +12 semitones), without changing tempo.
+- **Fine Tune** — fine pitch adjustment, works in conjunction with the Pitch knob.
+
+**Side-Chain**
+- **Threshold** — sets the level at which the side-chain signal begins triggering gain reduction.
+- **Ratio** — controls how strongly the signal is attenuated once it crosses the threshold.
+- **Attack** — sets how quickly gain reduction engages after the side-chain signal exceeds the threshold.
+- **Release** — sets how quickly the level recovers after the side-chain signal drops below the threshold.
+- **Max Red.** — caps the maximum gain adjustment from -18 dB to +18 dB.
+
+Most DSP controls have individual enable/disable toggles; Fine Tune is automatically enabled when Pitch is activated.
 
 **Frequency display** — a small frequency spectrum graph in the top-left of the DSP widget shows (in blue) the frequencies that will pass through the filters. Combining Lo Pass and Hi Pass settings can create band-pass or band-reject filtering.
 
@@ -631,7 +656,8 @@ Activate Box Edit mode and click an empty slot, then select **Program** from the
 
 - **Trigger Box IDs** — comma-separated list of box IDs to trigger when the Program box is pressed.
 - **Stop Groups** — group numbers to stop, or `all` to stop all groups.
-- **Row** — button that automatically fills both fields so the Program box launches every box in a selected row.
+- **1 row** — automatically fills both fields so the Program box launches every box in the selected row.
+- **2 rows** — automatically fills both fields so the Program box launches every box in the selected two-row block.
 - **Delayed Action** — checkbox. When enabled, two additional widgets appear:
   - **After Bars** — number of bars after which the delayed action fires.
   - **Box ID** — the ID of the box to trigger. Pointing it at another Program box enables chained sequences of events.
@@ -695,6 +721,3 @@ Hovering over a file reveals an **info** icon on the right. Clicking it opens a 
 
 When a file is being previewed, a transport bar appears at the bottom of the Files panel containing a **Play/Stop** button, a colour-coded waveform, the filename, and a **Volume** knob. The volume knob controls preview playback level. The bar remains visible even when scrolling through the file list. Clicking on the waveform scrubs the playhead to that position (not available in synchronized loop mode).
 
-## Updates
-
-_No pending updates._
