@@ -290,6 +290,8 @@ const sections = [
   <li><strong>Peak</strong> \u2014 displays the sample peak level in dBFS</li>
   <li><strong>Normalize</strong> \u2014 automatically sets Gain to prevent clipping or maximize headroom</li>
 </ul>
+<p>Combining Lo Pass and Hi Pass creates band-pass or band-reject filtering.</p>
+
 <h5>Stretch / Pitch</h5>
 <ul>
   <li><strong>Tempo</strong> \u2014 playback speed (50%\u2013200%), without changing pitch</li>
@@ -304,8 +306,6 @@ const sections = [
   <li><strong>Release</strong> \u2014 sets how quickly the level recovers after the signal drops below the threshold</li>
   <li><strong>Max Red.</strong> \u2014 caps the maximum gain adjustment from -18 dB to +18 dB</li>
 </ul>
-<p>Most DSP controls have individual enable/disable toggles. Fine Tune activates automatically with Pitch. A small frequency spectrum display shows the filtered result. Combining Lo Pass and Hi Pass creates band-pass or band-reject filtering.</p>
-<p>Click <strong>Apply</strong> to cache the processed audio for better performance, or <strong>Cancel</strong> to discard changes.</p>
 
 <h4 id="edit-note">Edit Notes</h4>
 <p>A <strong>MIDI Note</strong> box maps to a specific MIDI note number, letting you trigger external MIDI instruments or DAW percussion plugins \u2014 not just audio samples. Notes are the building blocks of <a href="#edit-beat">Beat</a> patterns.</p>
